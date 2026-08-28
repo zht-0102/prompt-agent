@@ -68,7 +68,8 @@ prompt-agent/
 
 ```mermaid
 flowchart TD
-    Req[开发者原始需求] --> Profiler[1. 工程指纹识别<br/>加载指纹文件 + 佐证假设]
+    Req[开发者原始需求] --> Context[0. 项目上下文与 MCP 解析<br/>定位目录 + 读取 .mcp.json]
+    Context --> Profiler[1. 工程指纹识别<br/>加载指纹文件 + 佐证假设]
     Profiler -->|Orion / WMS / SaaS / 通用| Clarify[1.5 需求澄清<br/>ask_question 一次性对齐]
     Clarify --> Scout[2. 定向代码探查 & 影响面分析]
     Scout --> DBProbe{3. 4 阶梯数据模型探测}
@@ -88,7 +89,7 @@ flowchart TD
 
 ---
 
-## 📝 v2.1 变更摘要
+## 📝 v3.0 变更摘要
 
 | 类别 | 变更 |
 | :--- | :--- |
@@ -102,3 +103,6 @@ flowchart TD
 | 可移植 | 工具按能力抽象描述，提供 codegraph → grep_search 降级路径 |
 | 示例 | 新增 `examples/` 端到端演示（新增功能 + BugFix 各一） |
 | 格式 | 统一 `{{...}}` 占位符语法；修复 `$\to$` LaTeX 渲染问题；外层模板改用四反引号围栏避免嵌套失效 |
+| MCP | 新增项目级 `.mcp.json` 解析、服务归属、能力映射和敏感配置脱敏协议 |
+| 指纹 | 拆分 WMS 后端、WMS Admin、MDM Admin、SSO Admin，并将 SaaS 指纹通用化为 `saas.md` |
+| 输出 | 最终 Prompt 强制包含项目上下文、MCP 使用记录和降级路径 |
