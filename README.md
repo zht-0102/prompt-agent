@@ -32,6 +32,7 @@ prompt-agent/
 ├── README.md                         # 项目介绍与使用指南
 ├── references/                       # 规则与策略参考库
 │   ├── mcp-resolution.md             # 项目级 MCP 解析、归属和安全门禁
+│   ├── evidence-and-trust.md         # 规则优先级、内容可信度与证据追踪
 │   ├── output-template.md            # 针对 Orion、WMS、通用 SaaS、BugFix 的专用模版库
 │   ├── probing-strategy.md           # CodeGraph 检索、工具降级与 4 阶梯数据库探测策略
 │   └── fingerprints/                 # 工程指纹库（每画像一文件，主规约按需加载）
