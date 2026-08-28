@@ -61,7 +61,111 @@ prompt-agent/
 
 > 💡 frontmatter 中的 `tools` 字段为能力声明，具体工具名需按目标框架适配（Claude Code 用 `allowed-tools`，Gemini/Antigravity 用 `tools`）。
 
-### 方式二：作为独立 Subagent 运行
+### 方式二：安装到 Codex（推荐）
+
+本项目是纯 Markdown/YAML Skill，不需要安装 Node、Python 或其他运行依赖。安装时只需要把整个 `prompt-agent` 目录复制到 Codex 的本地 Skill 目录，并保留完整的目录结构。
+
+#### 目录要求
+
+安装完成后，入口文件应位于：
+
+```text
+H:\codex\.codex\skills\prompt-architect\SKILL.md
+```
+
+目录中至少应包含：
+
+```text
+prompt-architect/
+├── SKILL.md
+├── README.md
+├── references/
+│   ├── mcp-resolution.md
+│   ├── evidence-and-trust.md
+│   ├── probing-strategy.md
+│   ├── output-template.md
+│   └── fingerprints/
+└── examples/
+```
+
+#### Windows PowerShell 安装命令
+
+在本仓库目录执行：
+
+```powershell
+$source = "F:\zht\code_zht\prompt-agent"
+$target = "H:\codex\.codex\skills\prompt-architect"
+
+New-Item -ItemType Directory -Force -Path $target | Out-Null
+Copy-Item -Path (Join-Path $source '*') -Destination $target -Recurse -Force
+```
+
+如果 Codex 使用的是其他 Skill 根目录，将 `$target` 替换为实际目录即可。不要只复制 `SKILL.md`，否则指纹、MCP 解析和输出模板无法正常加载。
+
+#### 安装后验证
+
+1. 重启或刷新 Codex，使其重新扫描本地 Skill。
+2. 在 Codex 中确认能够识别 `prompt-architect`。
+3. 打开一个目标项目目录，再发送：
+
+```text
+请使用 prompt-architect 分析当前项目，先告诉我：
+1. 目标项目目录是什么；
+2. 读取到了哪个 .mcp.json；
+3. 当前可用的 MCP 服务和能力是什么；
+4. 识别出了哪个工程指纹。
+先不要修改代码。
+```
+
+如果 Agent 没有读取项目 `.mcp.json`，先确认 Codex 当前工作目录是否为目标项目根目录，以及该项目的 `.mcp.json` 是否存在。`.mcp.json` 只声明项目需要的服务，是否能实际调用还取决于 Codex 当前会话是否加载并启动了对应 MCP。
+
+#### 交给其他 AI 工具执行的安装指令
+
+可以将下面这段完整复制给另一个 AI 工具：
+
+````text
+请帮我把本地 prompt-agent 安装到 Codex。
+
+安装源目录：F:\zht\code_zht\prompt-agent
+目标 Skill 目录：H:\codex\.codex\skills\prompt-architect
+
+请执行以下操作：
+1. 先检查安装源目录是否存在，且包含 SKILL.md、references 和 examples；
+2. 创建目标目录（如果不存在）；
+3. 将整个 prompt-agent 目录内容复制到目标目录，不要只复制 SKILL.md；
+4. 检查目标文件 H:\codex\.codex\skills\prompt-architect\SKILL.md 是否存在；
+5. 检查 references/mcp-resolution.md、references/evidence-and-trust.md 和 references/fingerprints/ 是否存在；
+6. 不要修改任何项目业务代码；
+7. 不要读取、复制或输出任何 .mcp.json 中的密码、Token、API Key 或数据库连接串；
+8. 安装完成后告诉我实际复制的文件数量和入口文件路径。
+
+如果目标 Skill 目录不是 H:\codex\.codex\skills，请先说明实际目录并等待我确认，不要把文件复制到未知位置。
+````
+
+#### 项目 MCP 配置要求
+
+使用 Prompt Agent 时，应从目标项目根目录启动 Codex，并确保目标项目自己的 `.mcp.json` 位于项目目录中：
+
+```text
+目标项目根目录/
+├── .mcp.json
+├── AGENTS.md（如果有）
+├── CLAUDE.md（如果有）
+└── 业务代码...
+```
+
+当前已适配的项目目录包括：
+
+| 项目 | 目录 |
+| :--- | :--- |
+| SaaS | `D:\developer\saas\workspace` |
+| WMS 后端 | `D:\developer\wms\wms-all` |
+| WMS 管理后台 | `D:\developer\wms\wms-admin` |
+| MDM 管理后台 | `D:\developer\wms\mdm-admin` |
+| SSO 管理后台 | `D:\developer\wms\sso-admin` |
+| Orion / SWS | `D:\develop\orion\sws-app\sws-app-new` |
+
+### 方式三：作为独立 Subagent 运行
 在任何 Agent 配置文件中引用 `SKILL.md` 中的系统提示词，并为该 Subagent 配备调用图谱、数据库 MCP 及基础文件读取权限。
 
 ---
