@@ -39,29 +39,29 @@
 
 # 项目技术基线与架构红线（严禁触犯）
 （以下红线来自指纹库，佐证结论：{{逐项佐证结果；无法佐证的条款标注"基于指纹推断，待确认"}}）
-- 技术栈：Java 8 + Spring + JdbcTemplate + Postgres + jQuery 原生 (IIFE)
-- 架构硬约束：严格保持 4 层单体架构（`Controller -> Interface -> InterfaceImpl -> JdbcTemplate/UtilInterface`）。Controller 仅做薄层参数转发，严禁引入新架构层。
-- 前端硬约束：严格遵守 `swModel["模块"]` 与 `(function(){ ... })()` IIFE 规范，使用 `$.ajax` 与 `searchtoolbarCreate`，**严禁引入 Vue/React**。
+- 技术栈：{{根据目标模块构建文件、依赖和源码验证的实际技术栈}}
+- 架构硬约束：{{根据目标模块真实调用链总结的分层边界}}；未验证的层级不得作为硬约束。
+- 前端硬约束：{{根据目标模块页面和请求代码总结的实际前端规范}}；不得从其他 SaaS 模块复制框架规则。
 - 修改原则：**严格遵守最小 Diff 原则**，严禁顺手重构无关代码或重命名已有变量。
 - SQL 规范：必须使用参数化查询，严禁 SQL 拼接。
 
 # 现有代码参考与关键切片（基于精准代码探查）
 【样例开始 —— 以下为演示用虚构数据，严禁直接输出，替换为本轮探查结果】
-- 【控制层参考】[已探查]：`sw.saas.ftm.controller.OrderSaleController.java`
+- 【控制层参考】[已探查]：`{{目标模块真实控制层文件}}`
   ```java
   @RequestMapping(FUNC_PATH)
   public ResultObject audit(@RequestParam Map<String, Object> params) {
       return ResultObject.wrapData(orderSaleInterface.audit(params));
   }
   ```
-- 【业务层参考】[已探查]：`sw.saas.ftm.service.impl.OrderSaleInterfaceImpl.java`
+- 【业务层参考】[已探查]：`{{目标模块真实业务层文件}}`
   ```java
   @Transactional
   public int batchAudit(List<String> ids, int targetStatus) {
       // 状态校验与 utilInterface 参数化执行
   }
   ```
-- 【前端参考】[已探查]：`sw.saas.ftm.web/.../static/public/saas/ftm/model/ordersale/ordersale.js`
+- 【前端参考】[已探查]：`{{目标模块真实前端文件}}`
   ```javascript
   swModel["ordersale"] = (function() {
       // searchtoolbarCreate 注册按钮及 $.ajax 调用
