@@ -43,7 +43,8 @@ prompt-agent/
 │       └── saas.md                   #   通用 SaaS 工程
 └── examples/                         # 端到端演示样例（虚构数据，严禁直接抄入输出）
     ├── example-new-feature.md        #   新增功能类完整示例（通用 SaaS）
-    └── example-bugfix.md             #   缺陷修复类完整示例（WMS）
+    ├── example-bugfix.md             #   缺陷修复类完整示例（WMS）
+    └── project-context-regression.md #   六个工程的上下文回归清单
 ```
 
 ---
