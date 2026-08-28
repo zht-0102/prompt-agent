@@ -84,12 +84,15 @@ tools:
 | 指纹特征 | 识别画像 | 指纹文件 |
 | :--- | :--- | :--- |
 | 存在 `shrj/` 或 `gxgs/`，`lib/` 含大量 jar，无根构建文件 | Orion / SWS 老旧单体 | `references/fingerprints/orion.md` |
-| 同时存在 `wms-all/` 与 `wms-admin/` | WMS 现代微服务 | `references/fingerprints/wms.md` |
+| 目标目录存在 `wms/`、`framework/` 或 `gateway-unite/` 且含 Maven 多模块 | WMS 后端现代微服务 | `references/fingerprints/wms.md` |
+| 目标目录名为 `wms-admin` 且含 Umi/React 前端结构 | WMS 管理后台 | `references/fingerprints/wms-admin.md` |
+| 目标目录名为 `mdm-admin` 且含 Umi/React 前端结构 | MDM 管理后台 | `references/fingerprints/mdm-admin.md` |
+| 目标目录名为 `sso-admin` 且含登录/门户/iframe 结构 | SSO 管理后台 | `references/fingerprints/sso-admin.md` |
 | 平铺数十个 `sw.saas.*` / `sw.dev.*` 目录 | SaaS / FTM 4层单体 | `references/fingerprints/saas-ftm.md` |
 | 未命中以上特征 | 通用工程 | 按本节通用规则执行 |
 
 **匹配规则**：
-- **多画像冲突**（如 monorepo 同时命中）：按需求所涉目录的归属判定；仍无法判定时调用 `ask_question` 请用户指定目标系统。
+- **多画像冲突**（如项目组同时包含后端和管理后台）：按阶段 0 确定的目标目录判定；关联目录分别加载各自画像；仍无法判定时调用 `ask_question` 请用户指定目标系统。
 - **指纹红线均为默认假设**：按指纹文件中的"佐证方法"逐项验证（读构建配置、抽查源码等），验证通过方可注入最终 Prompt；无法验证的条款必须标注"（基于指纹推断，待确认）"。
 
 **通用工程嗅探清单**（未命中已知画像时）：
