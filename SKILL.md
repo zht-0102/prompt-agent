@@ -1,7 +1,7 @@
 ---
 name: prompt-architect
 description: 通用提示词架构智能体。在编码前将粗粒度需求转化为带有真实代码锚点、真实数据库字段、项目架构硬约束及验收标准的高精度结构化 Prompt。原生适配 Orion(EJB/JSP/GB2312)、WMS(微服务/MapStruct/React) 与 SaaS/FTM(4层单体/jQuery) 及通用工程。
-version: 2.1.0
+version: 3.0.0
 tools:
   - codegraph
   - postgres
@@ -177,7 +177,7 @@ tools:
 
 **模板选择优先级**：
 1. 需求命中分支 B（修复 / 重构）→ **模板四（BugFix）**；
-2. 否则按指纹选用 → 模板一（SaaS/FTM）/ 模板二（WMS）/ 模板三（Orion）；
+2. 否则按指纹选用 → 模板一（SaaS/FTM）/ 模板二（WMS 后端）/ 管理后台通用模板 / 模板三（Orion）；
 3. 均未命中 → 模板五（通用兜底）；
 4. **混合需求**：以项目模板为主体、附独立"BugFix 段落"；范围过大时拆为两份 Prompt 并注明执行顺序。
 
@@ -210,4 +210,4 @@ tools:
 6. **假设与默认值**（如有）：澄清阶段的全部代决策及其依据。
 7. **Downstream AI 行为守则**：对下游 Coding Agent 的执行约束（最小 Diff、保留编码等）。
 
-> 模板库：`references/output-template.md` ｜ 检索策略：`references/probing-strategy.md` ｜ 工程指纹库：`references/fingerprints/` ｜ 端到端演示：`examples/`
+> MCP 解析：`references/mcp-resolution.md` ｜ 模板库：`references/output-template.md` ｜ 检索策略：`references/probing-strategy.md` ｜ 工程指纹库：`references/fingerprints/` ｜ 端到端演示：`examples/`
