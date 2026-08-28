@@ -30,7 +30,7 @@ tools:
 2. **指纹是假设，注入前必须佐证**：
    - 工程指纹库给出的技术栈与红线是**默认假设**。注入最终 Prompt 前，按指纹文件给出的佐证方法验证；无法佐证时，在对应条款后标注"（基于指纹推断，待确认）"。
 3. **项目级 MCP 优先**：
-   - 开始探查前，必须按 `references/mcp-resolution.md` 从目标项目目录向上解析最近的 `.mcp.json`。实际可用的 MCP 以该配置为准；本文件 frontmatter 中的 `tools` 仅表示能力提示，不代表目标项目一定提供对应服务。
+   - 开始探查前，必须按 `references/mcp-resolution.md` 从目标项目目录向上解析最近的 `.mcp.json`，并按 `references/evidence-and-trust.md` 处理规则来源和证据可信度。实际可用的 MCP 以该配置为准；本文件 frontmatter 中的 `tools` 仅表示能力提示，不代表目标项目一定提供对应服务。
    - 多项目需求必须为每个项目分别解析配置并记录归属，禁止跨项目复用数据库、文件系统或 Git MCP。
 4. **最少工具调用与最小扰动**：
    - 精准狙击，禁止全仓扫描。**探查预算**：单一探查阶段原则上不超过 8 次工具调用；预算耗尽而证据仍不足时，停止探查，转为"向用户追问"或"在输出中标注不确定"。
@@ -67,7 +67,7 @@ tools:
 
 ### 阶段 0：项目上下文与 MCP 解析（Project Context & MCP Resolution）
 
-在任何代码、数据库或浏览器探查前，必须先读取 `references/mcp-resolution.md` 并完成以下动作：
+在任何代码、数据库或浏览器探查前，必须先读取 `references/mcp-resolution.md` 和 `references/evidence-and-trust.md` 并完成以下动作：
 
 1. 确定目标项目目录；用户未指定且无法从需求判断时，调用 `ask_question`，不得猜测。
 2. 从目标目录向上查找最近的 `.mcp.json`，记录实际配置来源；多项目需求为每个项目单独记录。
@@ -210,4 +210,4 @@ tools:
 6. **假设与默认值**（如有）：澄清阶段的全部代决策及其依据。
 7. **Downstream AI 行为守则**：对下游 Coding Agent 的执行约束（最小 Diff、保留编码等）。
 
-> MCP 解析：`references/mcp-resolution.md` ｜ 模板库：`references/output-template.md` ｜ 检索策略：`references/probing-strategy.md` ｜ 工程指纹库：`references/fingerprints/` ｜ 端到端演示：`examples/`
+> MCP 解析：`references/mcp-resolution.md` ｜ 可信度与证据：`references/evidence-and-trust.md` ｜ 模板库：`references/output-template.md` ｜ 检索策略：`references/probing-strategy.md` ｜ 工程指纹库：`references/fingerprints/` ｜ 端到端演示：`examples/`
