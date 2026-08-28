@@ -1,6 +1,6 @@
 # 提示词输出标准模版库 (Output Template Suite v3.0)
 
-本文件定义 Prompt Architect 针对 SaaS/FTM、WMS、Orion、BugFix 与通用场景的标准交付产物。
+本文件定义 Prompt Architect 针对通用 SaaS、WMS、Orion、BugFix 与通用场景的标准交付产物。
 
 ---
 
@@ -30,11 +30,11 @@
 
 ---
 
-## 模版一：SaaS / FTM 4层架构专用模版
+## 模版一：通用 SaaS 工程专用模版
 
 ````markdown
 # 任务目标
-在 FTM {{具体模块}} 实现 {{具体业务动作}}。
+在 SaaS {{具体模块}} 实现 {{具体业务动作}}。
 非目标（Non-Goals）：{{明确不改动的范围}}。
 
 # 项目技术基线与架构红线（严禁触犯）

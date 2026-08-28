@@ -1,4 +1,4 @@
-# 通用提示词架构智能体 (Universal Prompt Agent v2.1)
+# 通用提示词架构智能体 (Universal Prompt Agent v3.0)
 
 > 专为现代 AI 辅助研发打造的"先锋侦探与提示词架构师"。在进入正式编码前，将开发者的粗粒度需求转化为带有**真实代码切片锚点**、**真实数据库字段**、**项目架构硬约束**的高质量结构化 Prompt。
 
@@ -6,16 +6,18 @@
 
 ## 🌟 核心特性
 
-- 🎯 **工程指纹秒级自感知**：原生适配各类异构系统，自动嗅探并注入技术基线与红线（v2.1 起红线均为"默认假设"，注入前强制佐证）：
+- 🎯 **工程指纹秒级自感知**：原生适配各类异构系统，自动嗅探并注入技术基线与红线（v3.0 起红线均为"默认假设"，注入前强制佐证）：
   * **Orion / SWS 老旧单体**：GB2312 编码守护、JDK 1.6 语法禁忌（禁止 Lambda/Stream/泛型菱形）及 EJB/JSP 规约。
   * **WMS 现代微服务系统**：MapStruct 强制转换、Umi Max + React 18 + TS 及 Prettier 规范。
-  * **SaaS / FTM 传统 4 层系统**：Controller→Interface→Service 4层架构、jQuery IIFE + swModel 及最小 Diff 防重构约束。
+  * **WMS / MDM / SSO 管理后台**：分别加载项目级前端指纹，不混用依赖版本、请求封装和认证规则。
+  * **通用 SaaS 工程**：根据目标模块实际代码识别分层、前端技术、数据访问方式和最小 Diff 约束，不绑定 FTM 或单一业务域。
   * **通用开源/企业工程**：自动探测 `AGENTS.md`、`pom.xml`、`package.json`、`go.mod` 等。
 - 🧭 **需求澄清前置**：探查前先一次性确认范围、边界、交互歧义；所有代决策写入输出"假设与默认值"章节，避免下游猜错意图。
 - 🔍 **精准定向探查与影响面分析**：
   * 针对新增功能：按工程目录结构快速跳查标杆实现，提取 3~5 行代码切片。
   * 针对 BugFix/逻辑优化：精准定位目标代码，向上排查 Callers 影响面，防止改动产生副作用。
-- 🗄️ **4 阶梯数据模型感知**（v2.1 起 DB MCP 直连强制只读红线）：
+- 🧭 **项目级 MCP 优先**：先解析目标项目最近的 `.mcp.json`，再按能力选择 CodeGraph、文件、数据库、浏览器和日志服务，禁止跨项目复用配置。
+- 🗄️ **4 阶梯数据模型感知**（v3.0 起 DB MCP 直连强制只读红线）：
   `DB MCP 直连(只读)` → `本地 SQL/Migration 脚本扫描` → `ORM/Service SQL 反推` → `交互追问 / Mock 兜底标注`。
 - ✅ **交付前自检门禁**：逐项校验无捏造、无样例残留、无占位符残留后方可输出。
 - ⚡ **Prompt as Code**：纯 Markdown/YAML 规约驱动，无需维护笨重后端，零编译与运行依赖。
@@ -26,17 +28,21 @@
 
 ```text
 prompt-agent/
-├── SKILL.md                          # Agent 核心规约、SOP 流程与 System Prompt (v2.1)
+├── SKILL.md                          # Agent 核心规约、SOP 流程与 System Prompt (v3.0)
 ├── README.md                         # 项目介绍与使用指南
 ├── references/                       # 规则与策略参考库
-│   ├── output-template.md            # 针对 Orion、WMS、SaaS/FTM、BugFix 的专用模版库
+│   ├── mcp-resolution.md             # 项目级 MCP 解析、归属和安全门禁
+│   ├── output-template.md            # 针对 Orion、WMS、通用 SaaS、BugFix 的专用模版库
 │   ├── probing-strategy.md           # CodeGraph 检索、工具降级与 4 阶梯数据库探测策略
 │   └── fingerprints/                 # 工程指纹库（每画像一文件，主规约按需加载）
 │       ├── orion.md                  #   Orion / SWS 老旧单体
-│       ├── wms.md                    #   WMS 现代微服务
-│       └── saas-ftm.md               #   SaaS / FTM 4层单体
+│       ├── wms.md                    #   WMS 后端现代微服务
+│       ├── wms-admin.md              #   WMS 管理后台
+│       ├── mdm-admin.md              #   MDM 管理后台
+│       ├── sso-admin.md              #   SSO 管理后台
+│       └── saas.md                   #   通用 SaaS 工程
 └── examples/                         # 端到端演示样例（虚构数据，严禁直接抄入输出）
-    ├── example-new-feature.md        #   新增功能类完整示例（SaaS/FTM）
+    ├── example-new-feature.md        #   新增功能类完整示例（通用 SaaS）
     └── example-bugfix.md             #   缺陷修复类完整示例（WMS）
 ```
 

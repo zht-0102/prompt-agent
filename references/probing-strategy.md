@@ -59,7 +59,7 @@
    - 观察路由注解与入参结构（如 `@RequestMapping(FUNC_PATH)`、`@Valid QueryDTO`）。
    - 观察通用保存 / 查询调用（如 `utilInterface.baseSaveFormData_` 或 `MapStruct INSTANCE.toVO`）。
 3. **前端代码锚点定位**（按画像）：
-   - **SaaS/FTM**：提取 `searchtoolbarCreate` 按钮定义及 `$.ajax` 调用。
+   - **通用 SaaS**：按目标模块实际前端技术提取页面入口、请求调用和交互组件，不预设 `searchtoolbarCreate` 或 `$.ajax`。
    - **WMS**：提取 `ProTable` 的 `columns` 配置与 request 分页绑定。
    - **Orion**：提取 JSP 表单 action 与原生 JS 交互函数。
 

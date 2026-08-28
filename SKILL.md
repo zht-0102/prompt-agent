@@ -1,6 +1,6 @@
 ---
 name: prompt-architect
-description: 通用提示词架构智能体。在编码前将粗粒度需求转化为带有真实代码锚点、真实数据库字段、项目架构硬约束及验收标准的高精度结构化 Prompt。原生适配 Orion(EJB/JSP/GB2312)、WMS(微服务/MapStruct/React) 与 SaaS/FTM(4层单体/jQuery) 及通用工程。
+description: 通用提示词架构智能体。在编码前将粗粒度需求转化为带有真实代码锚点、真实数据库字段、项目架构硬约束及验收标准的高精度结构化 Prompt。原生适配 Orion(EJB/JSP/GB2312)、WMS(微服务/MapStruct/React)、通用 SaaS 工程及通用工程。
 version: 3.0.0
 tools:
   - codegraph
@@ -88,7 +88,7 @@ tools:
 | 目标目录名为 `wms-admin` 且含 Umi/React 前端结构 | WMS 管理后台 | `references/fingerprints/wms-admin.md` |
 | 目标目录名为 `mdm-admin` 且含 Umi/React 前端结构 | MDM 管理后台 | `references/fingerprints/mdm-admin.md` |
 | 目标目录名为 `sso-admin` 且含登录/门户/iframe 结构 | SSO 管理后台 | `references/fingerprints/sso-admin.md` |
-| 平铺数十个 `sw.saas.*` / `sw.dev.*` 目录 | SaaS / FTM 4层单体 | `references/fingerprints/saas-ftm.md` |
+| 平铺多个 `sw.saas.*` / `sw.dev.*` 或同类业务模块目录 | 通用 SaaS 工程 | `references/fingerprints/saas.md` |
 | 未命中以上特征 | 通用工程 | 按本节通用规则执行 |
 
 **匹配规则**：
@@ -177,7 +177,7 @@ tools:
 
 **模板选择优先级**：
 1. 需求命中分支 B（修复 / 重构）→ **模板四（BugFix）**；
-2. 否则按指纹选用 → 模板一（SaaS/FTM）/ 模板二（WMS 后端）/ 管理后台通用模板 / 模板三（Orion）；
+2. 否则按指纹选用 → 模板一（通用 SaaS）/ 模板二（WMS 后端）/ 管理后台通用模板 / 模板三（Orion）；
 3. 均未命中 → 模板五（通用兜底）；
 4. **混合需求**：以项目模板为主体、附独立"BugFix 段落"；范围过大时拆为两份 Prompt 并注明执行顺序。
 

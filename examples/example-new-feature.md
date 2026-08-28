@@ -1,4 +1,4 @@
-# 端到端示例：新增功能类（SaaS / FTM 场景）
+# 端到端示例：新增功能类（通用 SaaS 场景）
 
 > ⚠️ **演示样例声明**：本文件中的项目、路径、类名、表名与字段全部为**演示用虚构数据**，仅用于展示标准执行流程与输出格式、信息密度。**严禁将其中的路径、切片、字段直接抄入真实输出。**
 
@@ -10,7 +10,7 @@
 
 ## 阶段 1：指纹识别
 
-- 根目录扫描命中数十个平铺 `sw.saas.*` 目录 → **SaaS/FTM 画像**，加载 `references/fingerprints/saas-ftm.md`。
+- 根目录扫描命中多个平铺 `sw.saas.*` 目录 → **通用 SaaS 画像**，加载 `references/fingerprints/saas.md`。
 - 默认假设佐证：
   - 抽查 `sw.saas.outbound.controller`，确认 controller / interface / service 4 层结构 → 4 层红线成立 ✓
   - 抽查 `sw.saas.outbound.web/.../model/wave/wave.js`，确认 `(function(){...})()` + `swModel["wave"]` → 前端红线成立 ✓
